@@ -8,22 +8,24 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="wrap top">
+<header class="bar"><div class="wrap top">
   <a class="name" href="#top">Aswath V</a>
   <nav aria-label="Main">
     <a href="#work">Work</a>
+    <a href="#protocols">Protocols</a>
     <a href="#experience">Experience</a>
     <a href="#skills">Skills</a>
     <a href="#contact">Contact</a>
   </nav>
-</header>
+</div><div class="progress" id="progress"></div></header>
 
 <main id="top">
   <section class="wrap intro">
     <h1>I write firmware for energy meters and IoT gateways.</h1>
-    <p>Embedded engineer in Coimbatore, India, with 2+ years in C and C++. I work on ESP32-S3 with FreeRTOS and on bare-metal STM32, from device drivers to the cloud connection.</p>
+    <p>Embedded engineer in Coimbatore, India, with 2+ years in C and C++. I work on ESP32-S3 with FreeRTOS, bare-metal STM32 and embedded Linux, from device drivers to the cloud connection.</p>
     <p class="links"><a class="button" href="mailto:aswath2024@gmail.com">Email me</a> <a href="https://github.com/ASWATH666">GitHub</a> <a href="https://www.linkedin.com/in/aswath-v-8ba952200">LinkedIn</a></p>
   </section>
+  <svg class="wave" id="wave" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true"><path class="r"/><path class="y"/><path class="b"/></svg>
 
   <section id="work" class="wrap">
     <h2>Selected work</h2>
@@ -70,12 +72,13 @@
     <article class="project">
       <h3>Solar IoT gateway</h3>
       <p class="tech">ESP32-S3, ESP-IDF, FreeRTOS, Modbus RTU, MQTT over TLS</p>
-      <ol class="path" aria-label="Data path">
+      <div class="pathwrap" id="path"><ol class="path" aria-label="Data path">
         <li><b>Solar inverter</b><span>Modbus RTU, RS-485</span></li>
         <li><b>ESP32-S3 gateway</b><span>SD card buffer when offline</span></li>
-        <li><b>Wi-Fi or LTE</b><span>automatic failover</span></li>
+        <li id="uplink"><b>Wi-Fi</b><span>LTE on standby</span></li>
         <li><b>AWS IoT Core</b><span>MQTT over TLS</span></li>
-      </ol>
+      </ol><span class="packet" aria-hidden="true"></span></div>
+      <p class="demo"><button type="button" class="button" id="drop">Drop the Wi-Fi</button> <span id="status" role="status">Telemetry is going out over Wi-Fi.</span></p>
       <p>The gateway reads inverter data on site and has to keep reporting when the network is poor. This work improved telemetry reliability by 40% and cut monitoring downtime by 25%.</p>
       <ul>
         <li>Built Wi-Fi to LTE failover over PPP, with link health checks, reconnection and automatic APN selection.</li>
@@ -84,13 +87,39 @@
       </ul>
     </article>
 
+    <article class="project split">
+      <div>
+        <h3>Smart home hub firmware</h3>
+        <p class="tech">Rently, embedded Linux, C and C++, AWS</p>
+        <p>Two years on production firmware for a smart home platform with 50,000+ active devices, mostly finding and fixing faults that showed up in the field.</p>
+        <ul>
+          <li>Built communication between user space and the kernel on the hub, using ioctl, procfs and sysfs.</li>
+          <li>Fixed critical memory leaks and upgraded the memory management modules.</li>
+          <li>Reduced battery drain with a node ID randomization feature.</li>
+          <li>Integrated a third-party thermostat, then wrote an algorithm to filter out wrong values it sent to the controller. Thermostat sales rose 20%.</li>
+          <li>Worked with a device vendor to fix a packet recognition fault, and shipped the fix by firmware upgrade.</li>
+          <li>Built an AI-based syslog monitor that sorts faults by severity and raises alerts, halving debugging effort.</li>
+        </ul>
+      </div>
+      <div class="results">
+        <h4>Results after the fixes</h4>
+        <ul>
+          <li><span><b>Battery consumption</b> <em>70% lower</em></span><span class="track"><i style="--w:30%;--from:3.33"></i></span></li>
+          <li><span><b>Packet recognition issues</b> <em>60% lower</em></span><span class="track"><i style="--w:40%;--from:2.50"></i></span></li>
+          <li><span><b>Customer complaints about thermostats</b> <em>50% lower</em></span><span class="track"><i style="--w:50%;--from:2"></i></span></li>
+          <li><span><b>Firmware upgrade time</b> <em>50% lower</em></span><span class="track"><i style="--w:50%;--from:2"></i></span></li>
+        </ul>
+        <p class="note">Each bar shows what was left, compared with the level before the fix.</p>
+      </div>
+    </article>
+
     <article class="project">
       <h3>ESP32 Wi-Fi repeater</h3>
       <p class="tech">ESP-IDF, FreeRTOS, lwIP NAT</p>
       <p>A range extender for IoT sites with weak coverage. It serves up to 8 devices with NAT and DNS forwarding, and joins the router within 5 seconds of boot. In hardware testing it recovered from 2 router outages without a restart, using exponential backoff from 1 to 30 seconds.</p>
     </article>
 
-    <div class="pair">
+    <div class="pair three">
       <article class="project">
         <h3>BLE LE Audio scanner</h3>
         <p class="tech">Python, Bluetooth Low Energy</p>
@@ -99,8 +128,34 @@
       <article class="project">
         <h3>Drowning detection</h3>
         <p class="tech">Python, YOLO, computer vision</p>
-        <p>Real-time object detection to identify potential drowning incidents.</p>
+        <p>Real-time object detection to identify potential drowning incidents in swimming pools.</p>
       </article>
+      <article class="project">
+        <h3>Image reconstruction</h3>
+        <p class="tech">Deep learning, autoencoder</p>
+        <p>Rebuilds a clear image from a blurred one.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="protocols" class="wrap">
+    <h2>Communication protocols</h2>
+    <p>Choose a protocol to see what it's for and where I've used it.</p>
+    <div class="protocols project">
+      <div class="rows" id="protos" role="group" aria-label="Protocols by typical range">
+        <button type="button" data-proto="wifi" aria-pressed="true"><b>Wi-Fi</b><span class="track"><i style="--w:42%"></i></span><span class="range">tens of metres</span></button>
+        <button type="button" data-proto="ble" aria-pressed="false"><b>Bluetooth LE</b><span class="track"><i style="--w:37%"></i></span><span class="range">tens of metres</span></button>
+        <button type="button" data-proto="zwave" aria-pressed="false"><b>Z-Wave</b><span class="track"><i style="--w:50%"></i></span><span class="range">about 100 m a hop</span></button>
+        <button type="button" data-proto="lora" aria-pressed="false"><b>LoRa</b><span class="track"><i style="--w:92%"></i></span><span class="range">several km</span></button>
+        <button type="button" data-proto="lte" aria-pressed="false"><b>LTE</b><span class="track"><i style="--w:92%"></i></span><span class="range">several km</span></button>
+        <button type="button" data-proto="modbus" aria-pressed="false"><b>Modbus on RS-485</b><span class="track"><i style="--w:77%"></i></span><span class="range">up to 1.2 km, wired</span></button>
+        <p class="note">Typical range from 1 m to 10 km on a log scale. Approximate; real range depends on the site.</p>
+      </div>
+      <div class="detail" id="detail" aria-live="polite">
+        <h3>Wi-Fi</h3>
+        <p>Fast local link for devices near a router.</p>
+        <p><b>Where I've used it:</b> provisioning and failover on the solar gateway, and the NAT range extender.</p>
+      </div>
     </div>
   </section>
 
@@ -116,7 +171,7 @@
     </div>
     <div class="job">
       <p class="when">Jul 2023 to Jul 2025</p>
-      <div><h3>C/C++ Developer, Rently Software Development</h3><p>Worked on a smart home platform with 50,000+ active devices, first as an intern and full-time from May 2024. Fixed memory leaks and performance issues, cutting firmware update time by 50%, and built AWS diagnostics that made support tickets 35% faster to resolve.</p></div>
+      <div><h3>C/C++ Developer, Rently Software Development</h3><p>Joined as an intern and went full-time in May 2024. Worked on the smart home hub firmware above, and built AWS diagnostics that guide users through fixing hardware issues, making support tickets 35% faster to resolve.</p></div>
     </div>
     <div class="job">
       <p class="when">2020 to 2024</p>
@@ -127,13 +182,13 @@
   <section id="skills" class="wrap">
     <h2>Skills</h2>
     <dl class="skills">
-      <div><dt>Languages</dt><dd>C, C++, Python, Bash, SQL</dd></div>
+      <div><dt>Languages</dt><dd>C, C++, Python, Bash, SQL, JavaScript (Node.js)</dd></div>
       <div><dt>Platforms</dt><dd>ESP32, ESP32-S3, STM32F103, ESP-IDF, FreeRTOS, Embedded Linux, Raspberry Pi</dd></div>
       <div><dt>Interfaces</dt><dd>UART, SPI, I2C, GPIO, RS-485, SD card, LTE modems</dd></div>
-      <div><dt>Connectivity</dt><dd>Wi-Fi, LTE, BLE, Z-Wave, MQTT, TLS, HTTP, Modbus RTU and TCP</dd></div>
+      <div><dt>Connectivity</dt><dd>Wi-Fi, BLE, Z-Wave, LoRa, LTE, MQTT, TLS, HTTP, TCP/IP, UDP, Modbus RTU and TCP</dd></div>
       <div><dt>Metering</dt><dd>RN8302B, phase and gain calibration, CT and PT sensing, Q15 arithmetic</dd></div>
-      <div><dt>Cloud</dt><dd>AWS IoT Core, Lambda, S3, DynamoDB, ThingsBoard, PostgreSQL</dd></div>
-      <div><dt>Tools</dt><dd>Git, CMake, GCC, GDB, JTAG, ST-LINK, Docker, Jenkins, Wireshark, Valgrind</dd></div>
+      <div><dt>Cloud</dt><dd>AWS IoT Core, Lambda, EC2, S3, DynamoDB, ThingsBoard, PostgreSQL</dd></div>
+      <div><dt>Tools</dt><dd>Git, CMake, GCC, GDB, JTAG, ST-LINK, Valgrind, AddressSanitizer, Dr. Memory, Wireshark, Docker, Jenkins, CircleCI</dd></div>
     </dl>
   </section>
 
@@ -144,16 +199,6 @@
   </section>
 </main>
 
-<script>
-const fig = document.getElementById('phasor');
-const values = { before: ['0.975', '145 var'], after: ['1.000', 'under 1 var'] };
-fig.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
-  const state = btn.dataset.state;
-  fig.classList.toggle('after', state === 'after');
-  fig.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-  document.getElementById('pf').textContent = values[state][0];
-  document.getElementById('var').textContent = values[state][1];
-}));
-</script>
+<script src="script.js"></script>
 </body>
 </html>
