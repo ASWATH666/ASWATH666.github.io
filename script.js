@@ -80,3 +80,25 @@ buttons.forEach(btn => btn.addEventListener('click', () => {
     $('detail').append(used);
   }
 }));
+
+// Light and dark theme. A visitor's choice is remembered; otherwise the device setting is followed.
+const root = document.documentElement;
+const themeButton = $('theme');
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+const showTheme = theme => {
+  root.dataset.theme = theme;
+  themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
+};
+let saved = null;
+try { saved = localStorage.getItem('theme'); } catch {}
+showTheme(saved || (systemDark.matches ? 'dark' : 'light'));
+themeButton.addEventListener('click', () => {
+  const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  showTheme(theme);
+  try { localStorage.setItem('theme', theme); } catch {}
+});
+systemDark.addEventListener('change', e => {
+  let chosen = null;
+  try { chosen = localStorage.getItem('theme'); } catch {}
+  if (!chosen) showTheme(e.matches ? 'dark' : 'light');
+});

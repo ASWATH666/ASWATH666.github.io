@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aswath V, Embedded Firmware Engineer</title>
 <meta name="description" content="Firmware for IoT gateways and energy meters: ESP32-S3, STM32, FreeRTOS, bare-metal C, MQTT, Modbus and secure OTA.">
-<link rel="stylesheet" href="style.css?v=4">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -18,13 +19,27 @@
     <a href="#skills">Skills</a>
     <a href="#contact">Contact</a>
   </nav>
+  <button type="button" class="theme" id="theme" aria-pressed="false" title="Dark theme">
+    <span class="sr">Dark theme</span>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+  </button>
 </div><div class="progress" id="progress"></div></header>
 
 <main id="top">
   <section class="wrap intro">
-    <h1>I write firmware for energy meters and IoT gateways.</h1>
-    <p>Embedded engineer in Coimbatore, India, with 2+ years in C and C++. I work on ESP32-S3 with FreeRTOS, bare-metal STM32 and embedded Linux, from device drivers to the cloud connection.</p>
-    <p class="links"><a class="button" href="mailto:aswath2024@gmail.com">Email me</a> <a href="https://github.com/ASWATH666">GitHub</a> <a href="https://www.linkedin.com/in/aswath-v-8ba952200">LinkedIn</a></p>
+    <div class="card hero">
+      <p class="badge"><i></i>Open to full-time and contract roles</p>
+      <h1>I write firmware for energy meters and IoT gateways.</h1>
+      <p>Embedded engineer in Coimbatore, India, with 2+ years in C and C++. I work on ESP32-S3 with FreeRTOS, bare-metal STM32 and embedded Linux, from device drivers to the cloud connection.</p>
+      <p class="links"><a class="button" href="mailto:aswath2024@gmail.com">Email me</a> <a class="ghost" href="https://github.com/ASWATH666">GitHub</a> <a class="ghost" href="https://www.linkedin.com/in/aswath-v-8ba952200">LinkedIn</a></p>
+    </div>
+    <ul class="stats" aria-label="At a glance">
+      <li class="card lift"><b>2+ years</b><span>of embedded C and C++</span></li>
+      <li class="card lift"><b>50,000+</b><span>active devices on the smart home platform I worked on</span></li>
+      <li class="card lift"><b>12.5°</b><span>phase error removed by my meter calibration</span></li>
+      <li class="card lift"><b>6</b><span>communication protocols I've worked with</span></li>
+    </ul>
   </section>
 
   <section id="work" class="wrap">
@@ -120,17 +135,17 @@
     </article>
 
     <div class="pair three">
-      <article class="project">
+      <article class="project lift">
         <h3>BLE LE Audio scanner</h3>
         <p class="tech">Python, Bluetooth Low Energy</p>
         <p>Detects LE Audio devices, explores their GATT services and writes JSON reports.</p>
       </article>
-      <article class="project">
+      <article class="project lift">
         <h3>Drowning detection</h3>
         <p class="tech">Python, YOLO, computer vision</p>
         <p>Real-time object detection to identify potential drowning incidents in swimming pools.</p>
       </article>
-      <article class="project">
+      <article class="project lift">
         <h3>Image reconstruction</h3>
         <p class="tech">Deep learning, autoencoder</p>
         <p>Rebuilds a clear image from a blurred one.</p>
@@ -161,44 +176,75 @@
 
   <section id="experience" class="wrap">
     <h2>Experience</h2>
-    <div class="job">
-      <p class="when">Aug 2026 to present</p>
-      <div><h3>Freelance Embedded Firmware Developer</h3><p>Solar energy monitoring startup, remote. The gateway and energy meter above.</p></div>
-    </div>
-    <div class="job">
-      <p class="when">Jun to Jul 2026</p>
-      <div><h3>IoT Developer, Onedatasoftware</h3><p>Added OTA updates with rollback to ESP32-S3 edge gateways, reducing field downtime by 40%. Connected BLE medical wearables and built Python MQTT and HTTP pipelines.</p></div>
-    </div>
-    <div class="job">
-      <p class="when">Jul 2023 to Jul 2025</p>
-      <div><h3>C/C++ Developer, Rently Software Development</h3><p>Joined as an intern and went full-time in May 2024. Worked on the smart home hub firmware above, and built AWS diagnostics that guide users through fixing hardware issues, making support tickets 35% faster to resolve.</p></div>
-    </div>
-    <div class="job">
-      <p class="when">2020 to 2024</p>
-      <div><h3>B.E. Electronics and Communication Engineering</h3><p>Kumaraguru College of Technology, Coimbatore. CGPA 9.21/10. Mahatma Gandhi Merit Scholarship for three consecutive years.</p></div>
+    <div class="jobs">
+      <article class="card job lift">
+        <p class="when">Aug 2026 to present</p>
+        <h3>Freelance Embedded Firmware Developer</h3>
+        <p>Solar energy monitoring startup, remote. The gateway and energy meter above.</p>
+      </article>
+      <article class="card job lift">
+        <p class="when">Jun to Jul 2026</p>
+        <h3>IoT Developer, Onedatasoftware</h3>
+        <p>Added OTA updates with rollback to ESP32-S3 edge gateways, reducing field downtime by 40%. Connected BLE medical wearables and built Python MQTT and HTTP pipelines.</p>
+      </article>
+      <article class="card job lift">
+        <p class="when">Jul 2023 to Jul 2025</p>
+        <h3>C/C++ Developer, Rently Software Development</h3>
+        <p>Joined as an intern and went full-time in May 2024. Worked on the smart home hub firmware above, and built AWS diagnostics that guide users through fixing hardware issues, making support tickets 35% faster to resolve.</p>
+      </article>
+      <article class="card job lift">
+        <p class="when">2020 to 2024</p>
+        <h3>B.E. Electronics and Communication Engineering</h3>
+        <p>Kumaraguru College of Technology, Coimbatore. CGPA 9.21/10. Mahatma Gandhi Merit Scholarship for three consecutive years.</p>
+      </article>
     </div>
   </section>
 
   <section id="skills" class="wrap">
     <h2>Skills</h2>
-    <dl class="skills">
-      <div><dt>Languages</dt><dd>C, C++, Python, Bash, SQL, JavaScript (Node.js)</dd></div>
-      <div><dt>Platforms</dt><dd>ESP32, ESP32-S3, STM32F103, ESP-IDF, FreeRTOS, Embedded Linux, Raspberry Pi</dd></div>
-      <div><dt>Interfaces</dt><dd>UART, SPI, I2C, GPIO, RS-485, SD card, LTE modems</dd></div>
-      <div><dt>Connectivity</dt><dd>Wi-Fi, BLE, Z-Wave, LoRa, LTE, MQTT, TLS, HTTP, TCP/IP, UDP, Modbus RTU and TCP</dd></div>
-      <div><dt>Metering</dt><dd>RN8302B, phase and gain calibration, CT and PT sensing, Q15 arithmetic</dd></div>
-      <div><dt>Cloud</dt><dd>AWS IoT Core, Lambda, EC2, S3, DynamoDB, ThingsBoard, PostgreSQL</dd></div>
-      <div><dt>Tools</dt><dd>Git, CMake, GCC, GDB, JTAG, ST-LINK, Valgrind, AddressSanitizer, Dr. Memory, Wireshark, Docker, Jenkins, CircleCI</dd></div>
-    </dl>
+    <div class="skills">
+      <article class="card lift">
+        <h3>Languages</h3>
+        <ul class="chips"><li>C</li><li>C++</li><li>Python</li><li>Bash</li><li>SQL</li><li>JavaScript (Node.js)</li></ul>
+      </article>
+      <article class="card lift">
+        <h3>Platforms</h3>
+        <ul class="chips"><li>ESP32</li><li>ESP32-S3</li><li>STM32F103</li><li>ESP-IDF</li><li>FreeRTOS</li><li>Embedded Linux</li><li>Raspberry Pi</li></ul>
+      </article>
+      <article class="card lift">
+        <h3>Interfaces</h3>
+        <ul class="chips"><li>UART</li><li>SPI</li><li>I2C</li><li>GPIO</li><li>RS-485</li><li>SD card</li><li>LTE modems</li></ul>
+      </article>
+      <article class="card lift">
+        <h3>Connectivity</h3>
+        <ul class="chips"><li>Wi-Fi</li><li>BLE</li><li>Z-Wave</li><li>LoRa</li><li>LTE</li><li>MQTT</li><li>TLS</li><li>HTTP</li><li>TCP/IP</li><li>UDP</li><li>Modbus RTU and TCP</li></ul>
+      </article>
+      <article class="card lift">
+        <h3>Metering</h3>
+        <ul class="chips"><li>RN8302B</li><li>phase and gain calibration</li><li>CT and PT sensing</li><li>Q15 arithmetic</li></ul>
+      </article>
+      <article class="card lift">
+        <h3>Cloud</h3>
+        <ul class="chips"><li>AWS IoT Core</li><li>Lambda</li><li>EC2</li><li>S3</li><li>DynamoDB</li><li>ThingsBoard</li><li>PostgreSQL</li></ul>
+      </article>
+      <article class="card lift">
+        <h3>Tools</h3>
+        <ul class="chips"><li>Git</li><li>CMake</li><li>GCC</li><li>GDB</li><li>JTAG</li><li>ST-LINK</li><li>Valgrind</li><li>AddressSanitizer</li><li>Dr. Memory</li><li>Wireshark</li><li>Docker</li><li>Jenkins</li><li>CircleCI</li></ul>
+      </article>
+    </div>
   </section>
 
-  <section id="contact" class="wrap contact">
-    <h2>Contact</h2>
-    <p>I'm open to full-time and contract roles, remote, hybrid or on-site.</p>
-    <p><a href="mailto:aswath2024@gmail.com">aswath2024@gmail.com</a></p>
+  <section id="contact" class="wrap">
+    <div class="card contact">
+      <div>
+        <h2>Contact</h2>
+        <p>I'm open to full-time and contract roles, remote, hybrid or on-site. The quickest way to reach me is email.</p>
+      </div>
+      <p class="links"><a class="button" href="mailto:aswath2024@gmail.com">aswath2024@gmail.com</a> <a class="ghost" href="https://www.linkedin.com/in/aswath-v-8ba952200">LinkedIn</a> <a class="ghost" href="https://github.com/ASWATH666">GitHub</a></p>
+    </div>
   </section>
 </main>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
