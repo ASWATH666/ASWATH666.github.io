@@ -231,3 +231,14 @@ figcaption { color: var(--muted); font-size: .875rem; line-height: 1.45; }
   .lift:hover, .theme:hover { transform: none; }
 }
 @media print { .backdrop, .theme { display: none; } .bar { position: static; } .card, .project { box-shadow: none; } }
+
+/* Profile photo in the hero card. The ring uses the three phase colours. */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem 3rem; }
+.avatar { margin: 0; position: relative; width: clamp(11rem, 22vw, 15rem); aspect-ratio: 1; border-radius: 50%; padding: 6px; background: conic-gradient(from 200deg, var(--r), var(--y), var(--b), var(--g), var(--r)); box-shadow: var(--shadow-up); animation: ring 24s linear infinite; }
+.avatar img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 5px solid var(--panel); background: var(--panel); animation: ring 24s linear infinite reverse; transition: border-color .35s; }
+@keyframes ring { to { transform: rotate(360deg); } }
+@media (max-width: 46rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .avatar { grid-row: 1; width: 8.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .avatar, .avatar img { animation: none; } }
