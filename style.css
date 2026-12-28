@@ -87,15 +87,13 @@ figcaption { color: var(--muted); font-size: .875rem; line-height: 1.45; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .amps { transition: none; } }
 
-/* Header, scroll progress and waveform */
+/* Header and scroll progress */
 .bar { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); }
 .bar .top { padding-top: .8rem; padding-bottom: .8rem; }
 .progress { height: 3px; margin-bottom: -2px; background: var(--link); transform: scaleX(0); transform-origin: left; }
 nav a { color: var(--muted); text-decoration: none; padding: .15rem 0; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
 nav a:hover, nav a[aria-current] { color: var(--ink); border-color: var(--link); }
 section { scroll-margin-top: 5rem; }
-.wave { display: block; width: 100%; height: clamp(90px, 14vw, 170px); margin-bottom: 4rem; }
-.wave path { fill: none; stroke-width: 3; vector-effect: non-scaling-stroke; }
 
 /* Buttons */
 .button { font: inherit; border: 0; cursor: pointer; transition: filter .2s, transform .1s; }
@@ -159,3 +157,10 @@ section { scroll-margin-top: 5rem; }
 .results .note { padding: 0; }
 @media (min-width: 46.01rem) { .three { grid-template-columns: repeat(3, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .js .reveal:not(.seen) .results .track i { transform: none; } }
+
+/* Contents of a card appear in order once the card is shown */
+.js .step { opacity: 0; transform: translateY(16px); transition: opacity .45s ease var(--delay), transform .45s ease var(--delay), border-color .4s, background-color .2s; }
+.js .seen .step { opacity: 1; transform: none; }
+.js .intro.reveal { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .step { opacity: 1; transform: none; transition: none; } }
+@media print { .js .step { opacity: 1; transform: none; } }

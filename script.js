@@ -9,20 +9,30 @@ const onView = (el, run, threshold = 0.15) => {
   }, { threshold });
   io.observe(el);
 };
-document.querySelectorAll('.project, .job, .skills div, .contact').forEach(el => {
+// Cards appear one after another, and each card's contents follow in order.
+const contents = 'h3, h4, p, li, .phasor, .rows button, .detail';
+const waiting = [];
+let turn = 0;
+const showNext = () => {
+  waiting.sort((a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+  // Anything already scrolled past is shown at once, so it never holds up the queue.
+  while (waiting.length && waiting[0].getBoundingClientRect().bottom < 0) waiting.shift().classList.add('seen');
+  const el = waiting.shift();
+  if (el) el.classList.add('seen');
+  turn = el ? setTimeout(showNext, 250) : 0;
+};
+const cards = new IntersectionObserver(entries => {
+  entries.filter(e => e.isIntersecting).forEach(e => { cards.unobserve(e.target); waiting.push(e.target); });
+  if (!turn && waiting.length) showNext();
+}, { threshold: 0.08 });
+document.querySelectorAll('.intro, section h2, #protocols > p, .project, .job, .skills div, .contact').forEach(el => {
   el.classList.add('reveal');
-  onView(el, () => el.classList.add('seen'), 0.08);
-});
-
-// Three-phase waveform: scrolling the page advances the phase.
-const waves = [...$('wave').querySelectorAll('path')];
-const drawWave = phase => waves.forEach((path, i) => {
-  let d = '';
-  for (let x = 0; x <= 1200; x += 12) {
-    const y = 80 - 66 * Math.sin(x / 1200 * Math.PI * 5 + phase - i * 2 * Math.PI / 3);
-    d += (x ? 'L' : 'M') + x + ' ' + y.toFixed(1);
-  }
-  path.setAttribute('d', d);
+  const steps = el.matches('.intro') ? el.children : el.matches('.project') ? el.querySelectorAll(contents) : [];
+  [...steps].filter(s => !s.parentElement.closest('.detail')).forEach((s, i) => {
+    s.classList.add('step');
+    s.style.setProperty('--delay', `${200 + i * 110}ms`);
+  });
+  cards.observe(el);
 });
 
 const links = [...document.querySelectorAll('nav a')];
@@ -32,7 +42,6 @@ const onScroll = () => {
   queued = false;
   const max = document.documentElement.scrollHeight - innerHeight;
   $('progress').style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-  if (!calm) drawWave(scrollY / 90);
   let current = sections.findLastIndex(s => s.getBoundingClientRect().top < innerHeight * 0.4);
   if (max > 0 && scrollY >= max - 2) current = sections.length - 1;
   links.forEach((a, i) => i === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
@@ -40,7 +49,6 @@ const onScroll = () => {
 const queue = () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } };
 addEventListener('scroll', queue, { passive: true });
 addEventListener('resize', queue);
-drawWave(0);
 onScroll();
 
 // Energy meter: before and after calibration.
