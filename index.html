@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aswath V, Embedded Firmware Engineer</title>
+<meta name="description" content="Firmware for IoT gateways and energy meters: ESP32-S3, STM32, FreeRTOS, bare-metal C, MQTT, Modbus and secure OTA.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="name" href="#top">Aswath V</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="wrap intro">
+    <h1>I write firmware for energy meters and IoT gateways.</h1>
+    <p>Embedded engineer in Coimbatore, India, with 2+ years in C and C++. I work on ESP32-S3 with FreeRTOS and on bare-metal STM32, from device drivers to the cloud connection.</p>
+    <p class="links"><a class="button" href="mailto:aswath2024@gmail.com">Email me</a> <a href="https://github.com/ASWATH666">GitHub</a> <a href="https://www.linkedin.com/in/aswath-v-8ba952200">LinkedIn</a></p>
+  </section>
+
+  <section id="work" class="wrap">
+    <h2>Selected work</h2>
+
+    <article class="project split">
+      <div>
+        <h3>Three-phase smart energy meter</h3>
+        <p class="tech">STM32F103, bare-metal C, RN8302B, SPI, UART</p>
+        <p>Phase error in the measurement path made a purely resistive load look partly reactive. I designed a per-phase angle calibration using the metering IC's Q15 power registers, which removed a 12.5° error.</p>
+        <ul>
+          <li>Wrote the SPI driver, isolated UART commands and JSON telemetry at 4 readings per second, in 50 KB of a 64 KB flash.</li>
+          <li>Cut current error from 18% to within 1.5% of a clamp meter, and voltage error to within 0.1% of a multimeter.</li>
+          <li>Stored calibration in flash with CRC32 checks and versioning, so it survives upgrades and power cycles.</li>
+          <li>Covered the firmware with 19 scenario-based unit tests that run on a PC.</li>
+        </ul>
+      </div>
+      <figure class="phasor" id="phasor">
+        <svg viewBox="0 0 300 300" role="img" aria-label="Phasor diagram of three voltages with their currents, before and after phase calibration">
+          <circle cx="150" cy="150" r="110" class="ring"/>
+          <g class="volts">
+            <line x1="150" y1="150" x2="150" y2="40" class="r"/>
+            <line x1="150" y1="150" x2="245.3" y2="205" class="y"/>
+            <line x1="150" y1="150" x2="54.7" y2="205" class="b"/>
+          </g>
+          <g class="amps">
+            <line x1="150" y1="150" x2="150" y2="75" class="r"/>
+            <line x1="150" y1="150" x2="215" y2="187.5" class="y"/>
+            <line x1="150" y1="150" x2="85" y2="187.5" class="b"/>
+          </g>
+          <circle cx="150" cy="150" r="4" class="hub"/>
+        </svg>
+        <div class="toggle" role="group" aria-label="Calibration state">
+          <button type="button" data-state="before" aria-pressed="true">Before</button>
+          <button type="button" data-state="after" aria-pressed="false">After</button>
+        </div>
+        <dl aria-live="polite">
+          <div><dt>Power factor</dt><dd id="pf">0.975</dd></div>
+          <div><dt>Reactive power error</dt><dd id="var">145 var</dd></div>
+        </dl>
+        <figcaption>Thin lines are voltage, thick lines are current. On a resistive load they should line up. The drawing is illustrative; the numbers are bench results.</figcaption>
+      </figure>
+    </article>
+
+    <article class="project">
+      <h3>Solar IoT gateway</h3>
+      <p class="tech">ESP32-S3, ESP-IDF, FreeRTOS, Modbus RTU, MQTT over TLS</p>
+      <ol class="path" aria-label="Data path">
+        <li><b>Solar inverter</b><span>Modbus RTU, RS-485</span></li>
+        <li><b>ESP32-S3 gateway</b><span>SD card buffer when offline</span></li>
+        <li><b>Wi-Fi or LTE</b><span>automatic failover</span></li>
+        <li><b>AWS IoT Core</b><span>MQTT over TLS</span></li>
+      </ol>
+      <p>The gateway reads inverter data on site and has to keep reporting when the network is poor. This work improved telemetry reliability by 40% and cut monitoring downtime by 25%.</p>
+      <ul>
+        <li>Built Wi-Fi to LTE failover over PPP, with link health checks, reconnection and automatic APN selection.</li>
+        <li>Implemented OTA updates with SHA-256 verification, resume over weak cellular links and automatic rollback.</li>
+        <li>Wrote I2C drivers for the BQ25895 battery charger and MCP7940N real-time clock.</li>
+      </ul>
+    </article>
+
+    <article class="project">
+      <h3>ESP32 Wi-Fi repeater</h3>
+      <p class="tech">ESP-IDF, FreeRTOS, lwIP NAT</p>
+      <p>A range extender for IoT sites with weak coverage. It serves up to 8 devices with NAT and DNS forwarding, and joins the router within 5 seconds of boot. In hardware testing it recovered from 2 router outages without a restart, using exponential backoff from 1 to 30 seconds.</p>
+    </article>
+
+    <div class="pair">
+      <article class="project">
+        <h3>BLE LE Audio scanner</h3>
+        <p class="tech">Python, Bluetooth Low Energy</p>
+        <p>Detects LE Audio devices, explores their GATT services and writes JSON reports.</p>
+      </article>
+      <article class="project">
+        <h3>Drowning detection</h3>
+        <p class="tech">Python, YOLO, computer vision</p>
+        <p>Real-time object detection to identify potential drowning incidents.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience" class="wrap">
+    <h2>Experience</h2>
+    <div class="job">
+      <p class="when">Aug 2026 to present</p>
+      <div><h3>Freelance Embedded Firmware Developer</h3><p>Solar energy monitoring startup, remote. The gateway and energy meter above.</p></div>
+    </div>
+    <div class="job">
+      <p class="when">Jun to Jul 2026</p>
+      <div><h3>IoT Developer, Onedatasoftware</h3><p>Added OTA updates with rollback to ESP32-S3 edge gateways, reducing field downtime by 40%. Connected BLE medical wearables and built Python MQTT and HTTP pipelines.</p></div>
+    </div>
+    <div class="job">
+      <p class="when">Jul 2023 to Jul 2025</p>
+      <div><h3>C/C++ Developer, Rently Software Development</h3><p>Worked on a smart home platform with 50,000+ active devices, first as an intern and full-time from May 2024. Fixed memory leaks and performance issues, cutting firmware update time by 50%, and built AWS diagnostics that made support tickets 35% faster to resolve.</p></div>
+    </div>
+    <div class="job">
+      <p class="when">2020 to 2024</p>
+      <div><h3>B.E. Electronics and Communication Engineering</h3><p>Kumaraguru College of Technology, Coimbatore. CGPA 9.21/10. Mahatma Gandhi Merit Scholarship for three consecutive years.</p></div>
+    </div>
+  </section>
+
+  <section id="skills" class="wrap">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <div><dt>Languages</dt><dd>C, C++, Python, Bash, SQL</dd></div>
+      <div><dt>Platforms</dt><dd>ESP32, ESP32-S3, STM32F103, ESP-IDF, FreeRTOS, Embedded Linux, Raspberry Pi</dd></div>
+      <div><dt>Interfaces</dt><dd>UART, SPI, I2C, GPIO, RS-485, SD card, LTE modems</dd></div>
+      <div><dt>Connectivity</dt><dd>Wi-Fi, LTE, BLE, Z-Wave, MQTT, TLS, HTTP, Modbus RTU and TCP</dd></div>
+      <div><dt>Metering</dt><dd>RN8302B, phase and gain calibration, CT and PT sensing, Q15 arithmetic</dd></div>
+      <div><dt>Cloud</dt><dd>AWS IoT Core, Lambda, S3, DynamoDB, ThingsBoard, PostgreSQL</dd></div>
+      <div><dt>Tools</dt><dd>Git, CMake, GCC, GDB, JTAG, ST-LINK, Docker, Jenkins, Wireshark, Valgrind</dd></div>
+    </dl>
+  </section>
+
+  <section id="contact" class="wrap contact">
+    <h2>Contact</h2>
+    <p>I'm open to full-time and contract roles, remote, hybrid or on-site.</p>
+    <p><a href="mailto:aswath2024@gmail.com">aswath2024@gmail.com</a></p>
+  </section>
+</main>
+
+<script>
+const fig = document.getElementById('phasor');
+const values = { before: ['0.975', '145 var'], after: ['1.000', 'under 1 var'] };
+fig.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+  const state = btn.dataset.state;
+  fig.classList.toggle('after', state === 'after');
+  fig.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  document.getElementById('pf').textContent = values[state][0];
+  document.getElementById('var').textContent = values[state][1];
+}));
+</script>
+</body>
+</html>
